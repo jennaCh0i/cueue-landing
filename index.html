@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,6 +12,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/assets/zilla-slab-300.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles.css" />
+  <script>document.documentElement.classList.replace("no-js","js")</script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -42,9 +43,10 @@
   <div class="page">
     <div class="glow glow--top" aria-hidden="true"></div>
 
-    <header class="nav wrap">
+    <header class="topbar" id="top">
+    <div class="nav">
       <a class="brand" href="/" aria-label="Cueue home">
-        <svg class="brand__mark"><use href="#mark"/></svg>
+        <svg class="brand__mark" viewBox="0 0 110 198" data-dots></svg>
         <svg class="brand__word"><use href="#wordmark"/></svg>
       </a>
       <nav class="nav__links" aria-label="Main">
@@ -56,41 +58,42 @@
         <a class="btn btn--light" href="https://cueue-lemon.vercel.app">Sign in</a>
         <a class="btn btn--dark" href="https://cueue-lemon.vercel.app">Start a workspace</a>
       </div>
+    </div>
     </header>
 
     <main>
       <section class="hero">
-        <div class="tone hero__tone hero__tone--right" aria-hidden="true"></div>
-        <div class="tone hero__tone hero__tone--left" aria-hidden="true"></div>
+        <div class="tone hero__tone hero__tone--right" data-drift="-0.08" aria-hidden="true"></div>
+        <div class="tone hero__tone hero__tone--left" data-drift="0.06" aria-hidden="true"></div>
 
         <div class="hero__copy">
-          <p class="chip chip--lime"><span class="chip__dot"></span>For independent creatives and studios of up to five</p>
-          <h1 class="display">Every round, on cue.</h1>
-          <p class="lede">Your client decides on the work, from one link. The moment they approve, the invoice is ready to send.</p>
-          <div class="cta-row">
+          <p class="chip chip--lime intro" style="--i:0"><span class="chip__dot pulse"></span>For independent creatives and studios of up to five</p>
+          <h1 class="display"><span class="line intro" style="--i:1">Every round,</span> <span class="line intro" style="--i:2">on cue.</span></h1>
+          <p class="lede intro" style="--i:3">Your client decides on the work, from one link. The moment they approve, the invoice is ready to send.</p>
+          <div class="cta-row intro" style="--i:4">
             <a class="btn btn--dark" href="https://cueue-lemon.vercel.app">Start a workspace</a>
-            <button class="btn btn--light" type="button" data-film>▶&nbsp; Watch the 40-second film</button>
+            <button class="btn btn--light" type="button" data-film><span class="play" aria-hidden="true">▶</span>&nbsp; Watch the 40-second film</button>
           </div>
-          <p class="fine">Clients never pay and never sign up. Basic from $24 a month.</p>
+          <p class="fine intro" style="--i:5">Clients never pay and never sign up. Basic from $24 a month.</p>
         </div>
 
-        <div class="product">
+        <div class="product intro intro--product" style="--i:6" data-tilt>
           <div class="tone product__tone product__tone--tl" aria-hidden="true"></div>
           <div class="tone product__tone product__tone--br" aria-hidden="true"></div>
           <img class="product__screen" src="/assets/today.webp" width="1080" height="675"
                alt="Cueue Today screen: Good morning, Mina. Three things need you today — a review call with Fernhill, three roadmap drafts to price, and an $11,400 invoice that is 12 days late." />
-          <button class="btn btn--dark product__film" type="button" data-film>▶&nbsp; Watch Cueue in 40 seconds</button>
+          <button class="btn btn--dark product__film" type="button" data-film><span class="play" aria-hidden="true">▶</span>&nbsp; Watch Cueue in 40 seconds</button>
         </div>
       </section>
 
       <section class="benefits" aria-labelledby="benefits-title">
-        <div class="tone benefits__tone" aria-hidden="true"></div>
+        <div class="tone benefits__tone" data-drift="-0.05" aria-hidden="true"></div>
         <div class="wrap benefits__grid">
-          <div class="benefits__head">
+          <div class="benefits__head" data-reveal>
             <h2 id="benefits-title" class="h2 h2--light">Nobody waits on a decision they didn’t know was theirs.</h2>
             <p class="body body--light">14 of 19 creatives we talked to have waited on a client’s approval. 10 of 19 have been paid late.</p>
           </div>
-          <ul class="benefits__list">
+          <ul class="benefits__list" data-reveal-group>
             <li><span class="dot dot--lime"></span><div><h3>Their turn has a name and a date</h3><p>A named approver, a due date, and a reminder before it’s due. You stop chasing.</p></div></li>
             <li><span class="dot dot--white"></span><div><h3>Everything is in one place</h3><p>Every comment pins to a version of the work, not to an email thread.</p></div></li>
             <li><span class="dot dot--lime"></span><div><h3>Paid without chasing</h3><p>Approval drafts the invoice. It goes out with your OK, through Stripe.</p></div></li>
@@ -100,11 +103,11 @@
       </section>
 
       <section class="how wrap" id="how" aria-labelledby="how-title">
-        <div class="tone how__tone" aria-hidden="true"></div>
-        <h2 id="how-title" class="h2 h2--how">From kickoff to paid, in three moves.</h2>
-        <p class="sub">Each milestone holds the scope, the price, one named approver and a due date.</p>
+        <div class="tone how__tone" data-drift="-0.06" aria-hidden="true"></div>
+        <h2 id="how-title" class="h2 h2--how" data-reveal>From kickoff to paid, in three moves.</h2>
+        <p class="sub" data-reveal>Each milestone holds the scope, the price, one named approver and a due date.</p>
 
-        <ol class="steps">
+        <ol class="steps" data-reveal-group>
           <li class="card step">
             <span class="step__num">01</span>
             <h3>Share the round</h3>
@@ -139,38 +142,38 @@
       </section>
 
       <section class="pricing wrap" id="pricing" aria-labelledby="pricing-title">
-        <h2 id="pricing-title" class="h2 h2--pricing">Creatives subscribe. Clients never pay.</h2>
-        <div class="plans">
+        <h2 id="pricing-title" class="h2 h2--pricing" data-reveal>Creatives subscribe. Clients never pay.</h2>
+        <div class="plans" data-reveal-group>
           <article class="card plan">
             <p class="plan__tier">Basic</p>
             <h3>Independent creative</h3>
-            <p class="plan__price">$24</p>
+            <p class="plan__price">$<span data-count="24">24</span></p>
             <p class="plan__meta">a month billed yearly, or $29 monthly · 5 active projects</p>
           </article>
           <article class="card plan plan--pro">
             <div class="tone plan__tone" aria-hidden="true"></div>
             <p class="plan__tier">Pro</p>
             <h3>Studio of 2 – 5</h3>
-            <p class="plan__price">$59</p>
+            <p class="plan__price">$<span data-count="59">59</span></p>
             <p class="plan__meta">a month billed yearly, or $69 monthly · 15 active projects · roles</p>
           </article>
           <article class="card plan" id="clients">
             <p class="plan__tier">Client</p>
             <h3>Your client’s project lead</h3>
-            <p class="plan__price">$0</p>
+            <p class="plan__price">$<span data-count="0">0</span></p>
             <p class="plan__meta">always, by invite · reviews, approves and pays from one link</p>
           </article>
         </div>
-        <p class="fine fine--left">Optional 0.8% on payments through Cueue.</p>
+        <p class="fine fine--left" data-reveal>Optional 0.8% on payments through Cueue.</p>
       </section>
     </main>
 
     <footer class="footer">
       <div class="glow glow--footer" aria-hidden="true"></div>
-      <svg class="footer__mark" aria-hidden="true"><use href="#mark"/></svg>
+      <svg class="footer__mark" viewBox="0 0 110 198" data-dots data-dots-on-view aria-hidden="true"></svg>
       <div class="wrap footer__inner">
-        <h2 class="h2 h2--footer">Your cue to get paid.</h2>
-        <a class="btn btn--dark" href="https://cueue-lemon.vercel.app">Start a workspace</a>
+        <h2 class="h2 h2--footer" data-reveal>Your cue to get paid.</h2>
+        <a class="btn btn--dark" data-reveal href="https://cueue-lemon.vercel.app">Start a workspace</a>
         <div class="footer__row">
           <p>© 2026 Cueue · Said “cue.”</p>
           <nav aria-label="Footer"><a href="#">About</a><a href="#">Privacy</a><a href="#">Terms</a></nav>
@@ -184,16 +187,6 @@
     <video src="/assets/cueue-film.mp4" poster="/assets/cueue-film-poster.webp" controls playsinline preload="none"></video>
   </dialog>
 
-  <script>
-    const dlg = document.getElementById('film');
-    const vid = dlg.querySelector('video');
-    document.querySelectorAll('[data-film]').forEach(b => b.addEventListener('click', () => {
-      dlg.showModal(); vid.currentTime = 0; vid.play().catch(() => {});
-    }));
-    const close = () => { vid.pause(); dlg.close(); };
-    dlg.querySelector('.film__close').addEventListener('click', close);
-    dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
-    dlg.addEventListener('close', () => vid.pause());
-  </script>
+  <script src="/main.js" defer></script>
 </body>
 </html>
