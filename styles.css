@@ -125,7 +125,7 @@ section[id] { scroll-margin-top: 88px; }
 .nav__actions { display: flex; gap: 10px; justify-self: end; }
 
 /* Hero */
-.hero { position: relative; z-index: 1; padding: 72px 0 40px; }
+.hero { position: relative; z-index: 1; padding: 72px 0 0; }
 .hero__tone--right { right: 0; top: 0; width: 240px; height: 470px; }
 .hero__tone--left { left: 0; top: 250px; width: 170px; height: 200px; }
 .hero__copy { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; padding-inline: 24px; }
@@ -135,16 +135,16 @@ section[id] { scroll-margin-top: 88px; }
 .product {
   position: relative; overflow: hidden;
   width: min(1200px, calc(100% - 48px)); margin: 28px auto 0;
-  aspect-ratio: 1200 / 700;
-  background: var(--frame); border-radius: 40px;
+  aspect-ratio: 1200 / 760;
+  background: var(--frame); border-radius: 40px 40px 0 0;
 }
 .product__tone--tl { left: 0; top: 0; width: 21.7%; height: 31.4%; opacity: .9; }
 .product__tone--br { right: 0; bottom: 0; width: 31.7%; height: 57.1%; opacity: .9; }
 .product__screen {
-  position: absolute; left: 5%; top: 8.57%; width: 90%;
-  border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, .06);
+  position: absolute; left: 1.1%; top: 7.4%; width: 97.8%; max-width: none;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .10));
+  transform-origin: 50% 40%;
 }
-.product__film { position: absolute; right: 2.67%; bottom: 4.6%; gap: 10px; padding: 12px 20px 12px 18px; color: var(--surface); }
 
 /* Benefits */
 .benefits { position: relative; background: var(--blue); color: #fff; padding: 120px 0; overflow: hidden; }
@@ -230,9 +230,7 @@ section[id] { scroll-margin-top: 88px; }
   .hero__tone--left { display: none; }
   .demo--row { flex-wrap: wrap; }
   .demo strong { white-space: normal; }
-  .product { aspect-ratio: auto; border-radius: 24px; padding: 20px 20px 72px; }
-  .product__screen { position: relative; left: 0; top: 0; width: 100%; border-radius: 12px; }
-  .product__film { right: auto; left: 50%; translate: -50% 0; bottom: 18px; }
+  .product { border-radius: 24px 24px 0 0; width: calc(100% - 24px); }
   .benefits { padding: 80px 0 300px; }
   .benefits__grid { grid-template-columns: 1fr; }
   .benefits__tone { width: 100%; height: 220px; }
