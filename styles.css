@@ -41,7 +41,8 @@ img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 
-.page { position: relative; overflow: hidden; }
+.page { position: relative; overflow-x: clip; }
+section[id] { scroll-margin-top: 88px; }
 .wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
 
 /* Textures and the two faint glows */
@@ -91,16 +92,36 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .chip--blue .chip__dot { background: var(--blue); }
 
 /* Nav */
-.nav {
-  position: relative; z-index: 2;
-  height: 100px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-  width: calc(100% - 128px); max-width: none;
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition: background-color .35s ease, border-color .35s ease, box-shadow .35s ease, backdrop-filter .35s ease;
 }
+.topbar.is-scrolled {
+  background: rgba(238, 238, 236, .78);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom-color: rgba(40, 40, 42, .06);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .04);
+}
+.nav {
+  position: relative;
+  height: 100px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  width: calc(100% - 128px); margin-inline: auto;
+  transition: height .35s cubic-bezier(.2, .7, .2, 1);
+}
+.is-scrolled .nav { height: 68px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
 .brand__mark { width: 17px; height: 30px; }
 .brand__word { width: 116px; height: 22px; }
 .nav__links { display: flex; gap: 32px; font-size: 15px; color: var(--ink-2); }
-.nav__links a:hover { color: var(--ink); }
+.nav__links a { position: relative; padding: 6px 0; transition: color .2s ease; }
+.nav__links a::after {
+  content: ""; position: absolute; left: 50%; bottom: -2px; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--blue); transform: translateX(-50%) scale(0); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1);
+}
+.nav__links a:hover, .nav__links a.is-active { color: var(--ink); }
+.nav__links a:hover::after, .nav__links a.is-active::after { transform: translateX(-50%) scale(1); }
 .nav__actions { display: flex; gap: 10px; justify-self: end; }
 
 /* Hero */
@@ -199,7 +220,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .how__tone { display: none; }
 }
 @media (max-width: 860px) {
-  .nav { grid-template-columns: 1fr auto; height: 76px; }
+  .nav { grid-template-columns: 1fr auto; height: 72px; }
+  .is-scrolled .nav { height: 60px; }
   .nav__links { display: none; }
   .nav__actions .btn--light { display: none; }
   .hero { padding-top: 40px; }
@@ -210,8 +232,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .demo strong { white-space: normal; }
   .product { aspect-ratio: auto; border-radius: 24px; padding: 20px 20px 72px; }
   .product__screen { position: relative; left: 0; top: 0; width: 100%; border-radius: 12px; }
-  .product__film { right: 50%; transform: translateX(50%); bottom: 18px; }
-  .product__film:hover { transform: translateX(50%) translateY(-1px); }
+  .product__film { right: auto; left: 50%; translate: -50% 0; bottom: 18px; }
   .benefits { padding: 80px 0 300px; }
   .benefits__grid { grid-template-columns: 1fr; }
   .benefits__tone { width: 100%; height: 220px; }
@@ -223,4 +244,88 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .footer__row { position: static; width: 100%; max-width: none; flex-direction: column; gap: 12px; margin-top: 40px; }
   .footer__inner { padding-top: 200px; }
   .footer__mark { width: 96px; height: 173px; right: auto; left: 24px; top: 0; }
+}
+
+/* ---------- Motion ----------
+   Rise and fade like the film: 120 ms stagger in the hero, 100 ms in groups.
+   Reveals use the `translate` property so `transform` stays free for hover. */
+:root { --ease-out: cubic-bezier(.2, .7, .2, 1); --ease-pop: cubic-bezier(.3, 1.5, .5, 1); }
+
+.display .line { display: inline-block; }
+.js .intro { opacity: 0; translate: 0 40px; }
+.js .intro--product { translate: 0 80px; }
+.js.is-ready .intro {
+  opacity: 1; translate: 0 0;
+  transition: opacity .7s var(--ease-out), translate .8s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 120ms + 80ms);
+}
+
+.js [data-reveal] { opacity: 0; translate: 0 28px; }
+.js [data-reveal].is-in { opacity: 1; translate: 0 0; transition: opacity .7s var(--ease-out), translate .8s var(--ease-out); }
+.js [data-reveal-group] > * { opacity: 0; translate: 0 36px; }
+.js [data-reveal-group].is-in > * {
+  opacity: 1; translate: 0 0;
+  transition: opacity .7s var(--ease-out) calc(var(--i, 0) * 100ms),
+              translate .8s var(--ease-out) calc(var(--i, 0) * 100ms),
+              transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+
+/* Halftone C builds dot by dot, small dots first */
+.js svg[data-dots] circle { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.js svg[data-dots].is-built circle {
+  transform: scale(1);
+  transition: transform .5s var(--ease-pop) calc(var(--d) * 22ms + 120ms);
+}
+.js .footer__mark.is-built circle { transition-delay: calc(var(--d) * 30ms); }
+.brand:hover .brand__mark circle { transform: scale(.82); transition: transform .25s var(--ease-pop) calc(var(--d) * 8ms); }
+
+/* Buttons */
+.btn { transition: transform .2s var(--ease-out), background-color .2s ease, box-shadow .2s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, .08); }
+.btn:active { transform: translateY(0) scale(.97); box-shadow: none; transition-duration: .08s; }
+.play { display: inline-block; transition: transform .25s var(--ease-pop); }
+.btn:hover .play { transform: translateX(2px) scale(1.15); }
+
+/* Live dot in the hero chip */
+.pulse { position: relative; }
+.pulse::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit;
+  animation: ping 2.4s var(--ease-out) infinite;
+}
+@keyframes ping { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(3.2); opacity: 0; } }
+
+/* Product shot */
+.product__screen { transition: transform .5s var(--ease-out); will-change: transform; }
+.tone { will-change: transform; }
+
+/* Cards lift on hover */
+.card { transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out); }
+.card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0, 0, 0, .08); }
+.plan--pro:hover { box-shadow: 0 18px 40px rgba(87, 155, 254, .35); }
+.plan__tone { transition: transform .6s var(--ease-out); }
+.plan--pro:hover .plan__tone { transform: scale(1.08); }
+
+/* Step demos play their moment once the cards arrive */
+.js .steps .demo__thumb { background: linear-gradient(90deg, var(--line) 30%, #E8E8E5 50%, var(--line) 70%) 0 0 / 300% 100%; }
+.js .steps.is-in .demo__thumb { animation: shimmer 1.6s ease .6s 2; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.js .steps .chip { scale: .6; opacity: 0; }
+.js .steps.is-in .chip { scale: 1; opacity: 1; transition: scale .45s var(--ease-pop) .9s, opacity .2s ease .9s; }
+.js .aura { transform: scaleX(0); transform-origin: left; }
+.js .steps.is-in .aura { transform: scaleX(1); transition: transform 1.1s var(--ease-out) 1.1s; }
+
+/* Benefit dots pop in, one after another */
+.js .benefits__list .dot { scale: 0; }
+.js .benefits__list.is-in .dot { scale: 1; transition: scale .45s var(--ease-pop) calc(var(--i, 0) * 100ms + 250ms); }
+
+/* Film dialog */
+.film[open] { animation: film-in .35s var(--ease-out); }
+.film[open]::backdrop { animation: fade-in .3s ease; }
+@keyframes film-in { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+@keyframes fade-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .intro, .js [data-reveal], .js [data-reveal-group] > *, .js .steps .chip, .js .benefits__list .dot { opacity: 1; translate: none; scale: none; }
+  .js svg[data-dots] circle, .js .aura { transform: none; }
 }
