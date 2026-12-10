@@ -167,29 +167,68 @@
       </section>
 
       <section class="pricing wrap" id="pricing" aria-labelledby="pricing-title">
-        <h2 id="pricing-title" class="h2 h2--pricing" data-reveal>Creatives subscribe. Clients never pay.</h2>
-        <div class="plans" data-reveal-group>
-          <article class="card plan">
-            <p class="plan__tier">Basic</p>
-            <h3>Independent creative</h3>
-            <p class="plan__price">$<span data-count="24">24</span></p>
-            <p class="plan__meta">a month billed yearly, or $29 monthly · 5 active projects</p>
-          </article>
-          <article class="card plan plan--pro">
-            <div class="tone plan__tone" aria-hidden="true"></div>
-            <p class="plan__tier">Pro</p>
-            <h3>Studio of 2 – 5</h3>
-            <p class="plan__price">$<span data-count="59">59</span></p>
-            <p class="plan__meta">a month billed yearly, or $69 monthly · 15 active projects · roles</p>
-          </article>
-          <article class="card plan" id="clients">
-            <p class="plan__tier">Client</p>
-            <h3>Your client’s project lead</h3>
-            <p class="plan__price">$<span data-count="0">0</span></p>
-            <p class="plan__meta">always, by invite · reviews, approves and pays from one link</p>
-          </article>
+        <div class="pricing__head" data-reveal>
+          <h2 id="pricing-title" class="h2 h2--pricing">Creatives subscribe. Clients never pay.</h2>
+          <div class="billing" role="radiogroup" aria-label="Billing period">
+            <button type="button" role="radio" aria-checked="false" data-billing="monthly">Monthly</button>
+            <button type="button" role="radio" aria-checked="true" data-billing="yearly">Yearly <span class="billing__save">−17%</span></button>
+          </div>
         </div>
-        <p class="fine fine--left" data-reveal>Optional 0.8% on payments through Cueue.</p>
+        <div class="plans" role="radiogroup" aria-label="Choose a plan" data-reveal-group>
+            <article class="plan" data-plan="basic" role="radio" aria-checked="false" tabindex="-1">
+              <div class="plan__glow" aria-hidden="true"></div>
+              <div class="plan__top">
+                <p class="plan__tier">Basic</p>
+                <span class="plan__badge">Selected</span>
+              </div>
+              <h3>Independent creative</h3>
+              <p class="plan__price">$<span data-count="24" data-yearly="24" data-monthly="29">24</span></p>
+              <p class="plan__per" data-yearly-text="a month, billed yearly" data-monthly-text="a month, billed monthly">a month, billed yearly</p>
+              <p class="plan__desc">Owns the client and does the work. Sign up alone and try it with one client.</p>
+              <ul class="plan__features">
+                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>1 seat</li>
+                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 5 active projects</li>
+                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Extra project $2 a month while it runs</li>
+              </ul>
+              <a class="plan__cta" href="https://cueue-lemon.vercel.app">Start a workspace</a>
+            </article>
+            <article class="plan" data-plan="pro" role="radio" aria-checked="true" tabindex="0" data-selected>
+              <div class="plan__glow" aria-hidden="true"></div>
+              <div class="plan__top">
+                <p class="plan__tier">Pro</p>
+                <span class="plan__badge">Selected</span>
+              </div>
+              <h3>Compact-studio owner</h3>
+              <p class="plan__price">$<span data-count="59" data-yearly="59" data-monthly="69">59</span></p>
+              <p class="plan__per" data-yearly-text="a month, billed yearly" data-monthly-text="a month, billed monthly">a month, billed yearly</p>
+              <p class="plan__desc">For the founder of a 2 – 5 person studio: roles, approvals and every client in view.</p>
+              <ul class="plan__features">
+                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 5 seats</li>
+                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>15 active projects</li>
+                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Guest contractors free</li>
+                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Extra project $2 a month · extra seat $10</li>
+              </ul>
+              <a class="plan__cta" href="https://cueue-lemon.vercel.app">Start a studio workspace</a>
+            </article>
+            <article class="plan" data-plan="client" role="radio" aria-checked="false" tabindex="-1">
+              <div class="plan__glow" aria-hidden="true"></div>
+              <div class="plan__top">
+                <p class="plan__tier">Client</p>
+                <span class="plan__badge">Selected</span>
+              </div>
+              <h3>Client project lead</h3>
+              <p class="plan__price">$<span data-count="0">0</span></p>
+              <p class="plan__per">always, by invite</p>
+              <p class="plan__desc">Reviews, approves and pays from one link, by invite.</p>
+              <ul class="plan__features">
+                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No seat, no account</li>
+                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Never counted against a plan</li>
+                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No project limit</li>
+              </ul>
+              <a class="plan__cta" href="#faq">How clients join</a>
+            </article>
+        </div>
+        <p class="fine fine--left" data-reveal>Studio bigger than five? Add seats at $10 a month each. Optional 0.8% on payments through Cueue.</p>
       </section>
       </div>
 

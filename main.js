@@ -125,6 +125,39 @@
     tilt.addEventListener('pointerleave', () => { screen.style.transform = ''; });
   }
 
+  /* ---------- Pricing: selectable plans + billing toggle ---------- */
+  const plans = [...document.querySelectorAll('[data-plan]')];
+  const select = (card, focus) => {
+    plans.forEach(p => {
+      const on = p === card;
+      p.toggleAttribute('data-selected', on);
+      p.setAttribute('aria-checked', on);
+      p.tabIndex = on ? 0 : -1;
+    });
+    if (focus) card.focus();
+  };
+  plans.forEach((card, i) => {
+    card.addEventListener('click', e => { if (!e.target.closest('a')) select(card); });
+    card.addEventListener('keydown', e => {
+      if (e.key === ' ' || e.key === 'Enter') { if (!e.target.closest('a')) { e.preventDefault(); select(card); } }
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (step) { e.preventDefault(); select(plans[(i + step + plans.length) % plans.length], true); }
+    });
+  });
+
+  const billing = [...document.querySelectorAll('[data-billing]')];
+  const setBilling = mode => {
+    billing.forEach(b => b.setAttribute('aria-checked', b.dataset.billing === mode));
+    document.querySelectorAll('[data-yearly]').forEach(el => {
+      const v = el.dataset[mode];
+      if (el.textContent === v) return;
+      el.textContent = v; el.dataset.count = v;
+      if (!reduce) { el.classList.remove('is-changing'); void el.offsetWidth; el.classList.add('is-changing'); }
+    });
+    document.querySelectorAll('[data-yearly-text]').forEach(el => { el.textContent = el.dataset[mode + 'Text']; });
+  };
+  billing.forEach(b => b.addEventListener('click', () => setBilling(b.dataset.billing)));
+
   /* ---------- Film dialog ---------- */
   const dlg = document.getElementById('film');
   const vid = dlg.querySelector('video');
