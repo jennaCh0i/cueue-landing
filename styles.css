@@ -140,7 +140,7 @@ section[id] { scroll-margin-top: 72px; }
 /* ======================================================================
    02 · Why Cueue — photo + step carousel
    ====================================================================== */
-.benefits { position: relative; display: grid; grid-template-columns: 780fr 660fr; min-height: 696px; background: var(--blue); color: #fff; }
+.benefits { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 696px; background: var(--blue); color: #fff; }
 .benefits__photo { position: relative; overflow: hidden; display: flex; align-items: flex-end; }
 .benefits__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; scale: 1.06; transition: scale 1.6s var(--ease-out); }
 .benefits__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, .72)); }
@@ -168,7 +168,6 @@ section[id] { scroll-margin-top: 72px; }
 .carousel__track::-webkit-scrollbar { display: none; }
 .carousel__track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
 .carousel__track.is-dragging * { user-select: none; pointer-events: none; }
-.carousel__track:focus-visible { outline: 2px solid #fff; outline-offset: -2px; border-radius: 28px; }
 .carousel__sub { padding: 0 64px; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, .82); max-width: 520px; }
 .carousel__dots { display: flex; gap: 6px; padding: 0 64px; }
 .carousel__dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .45); transition: width .35s var(--ease-out), background-color .35s ease; }
