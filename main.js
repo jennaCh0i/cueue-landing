@@ -148,7 +148,7 @@
     prev.addEventListener('click', () => { stop(); go(current() - 1); });
     next.addEventListener('click', () => { stop(); go(current() + 1); });
     track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
-    track.addEventListener('keydown', e => {
+    track.closest('.carousel').addEventListener('keydown', e => {
       if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(current() + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(current() - 1); }
     });
