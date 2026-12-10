@@ -89,8 +89,6 @@ section[id] { scroll-margin-top: 72px; }
 .chip--lime { background: var(--lime-soft); }
 .chip--lime .chip__dot { background: var(--lime-dot); }
 .chip--blue { background: var(--blue-soft); }
-.chip--hero { background: #BBC7DA; color: #34353A; }
-.chip--hero .chip__dot { background: var(--lime-dot); }
 .chip--blue .chip__dot { background: var(--blue); }
 
 /* Nav */
@@ -129,7 +127,7 @@ section[id] { scroll-margin-top: 72px; }
 /* Hero */
 .hero { position: relative; z-index: 1; padding: 72px 0 0; }
 .hero__tone--right { right: 0; top: -80px; width: 240px; height: 470px; }
-.hero__tone--left { left: 0; top: 250px; width: 170px; height: 200px; }
+.hero__tone--left { left: 0; top: 192px; width: 170px; height: 200px; }
 .hero__copy { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 32px; padding-inline: 24px; }
 .hero__copy .display { margin-top: 0; }
 .cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
