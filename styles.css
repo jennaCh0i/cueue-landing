@@ -288,10 +288,10 @@ section[id] { scroll-margin-top: 72px; }
   position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 1440 / 300;
   background: #3A9DFF url("/assets/banner-halftone.webp") center / cover no-repeat;
 }
-.finale .pixels { position: absolute; left: 0; top: 0; width: 100cqw; height: 100%; transform: scale(.44); transform-origin: 0 0; }
-.finale .pixels i { position: absolute; width: 6.66cqw; height: 6.66cqw; background: var(--c); }
+.finale .pixels { position: absolute; left: 0; top: 0; width: 100cqw; height: 100%; transform: scale(calc(20.8333 / 46.571)); transform-origin: 0 0; }
+.finale .pixels i { position: absolute; width: 6.653cqw; height: 6.653cqw; background: var(--c); }
 .finale__mark { position: absolute; right: 6.65cqw; bottom: 0; height: 80%; width: auto; aspect-ratio: 110 / 198; color: #fff; }
-.finale__copy { position: absolute; left: 33cqw; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.finale__copy { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; white-space: nowrap; }
 .finale__title { color: #fff; font-size: clamp(32px, 4.44cqw, 64px); }
 .btn--white { background: var(--surface); color: var(--ink); }
 .btn--white:hover { background: #fff; }
@@ -396,7 +396,7 @@ section[id] { scroll-margin-top: 72px; }
   .faq__item p { margin-left: 32px; font-size: 16px; }
   .footer__row { flex-direction: column; gap: 12px; }
   .finale { aspect-ratio: auto; padding: 30cqw 24px 44px; }
-  .finale__copy { position: static; transform: none; gap: 20px; }
+  .finale__copy { position: static; transform: none; gap: 20px; align-items: flex-start; text-align: left; white-space: normal; }
   .finale__title { font-size: 44px; }
   .finale__mark { top: 6.65cqw; bottom: auto; height: 26cqw; right: 24px; }
 }
