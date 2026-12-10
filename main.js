@@ -26,7 +26,7 @@
     });
     svg.appendChild(g);
   });
-  // The nav mark builds on load; the big footer C builds when it scrolls into view.
+  // The nav mark builds on load; the closing C builds when it scrolls into view.
   requestAnimationFrame(() => document.querySelectorAll('svg[data-dots]:not([data-dots-on-view])')
     .forEach(s => s.classList.add('is-built')));
 
@@ -123,6 +123,63 @@
       screen.style.transform = `perspective(1600px) rotateY(${(x * 3).toFixed(2)}deg) rotateX(${(-y * 3).toFixed(2)}deg) translateY(-4px)`;
     });
     tilt.addEventListener('pointerleave', () => { screen.style.transform = ''; });
+  }
+
+  /* ---------- Step carousel: arrows, dots, drag, keys, gentle autoplay ---------- */
+  const track = document.querySelector('.carousel__track');
+  if (track) {
+    const slides = [...track.querySelectorAll('[data-slide]')];
+    const dots = [...document.querySelectorAll('.carousel__dots i')];
+    const prev = document.querySelector('[data-carousel="prev"]');
+    const next = document.querySelector('[data-carousel="next"]');
+    const pad = () => parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+    const current = () => {
+      let best = 0, dist = Infinity;
+      slides.forEach((s, i) => { const d = Math.abs(s.offsetLeft - pad() - track.scrollLeft); if (d < dist) { dist = d; best = i; } });
+      return best;
+    };
+    const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    const go = i => { const s = slides[Math.max(0, Math.min(slides.length - 1, i))]; track.scrollTo({ left: s.offsetLeft - pad(), behavior: reduce ? 'auto' : 'smooth' }); };
+    const sync = () => {
+      const i = atEnd() ? slides.length - 1 : current();
+      dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+      prev.disabled = track.scrollLeft <= 4; next.disabled = atEnd();
+    };
+    prev.addEventListener('click', () => { stop(); go(current() - 1); });
+    next.addEventListener('click', () => { stop(); go(current() + 1); });
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(current() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(current() - 1); }
+    });
+    // Drag to scroll with a mouse; touch uses native swipe
+    let down = null;
+    track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = { x: e.clientX, left: track.scrollLeft, moved: false }; });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - down.x;
+      if (Math.abs(dx) > 4) { down.moved = true; track.classList.add('is-dragging'); stop(); }
+      if (down.moved) track.scrollLeft = down.left - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      const moved = down.moved; down = null; track.classList.remove('is-dragging');
+      if (moved) go(current());
+    });
+    // Autoplay: advance every 4.5 s while on screen; pauses on hover/focus; stops once the visitor takes over
+    let timer = null, stopped = reduce, visible = false;
+    const tick = () => go(atEnd() ? 0 : current() + 1);
+    const play = () => { if (!stopped && visible && !timer) timer = setInterval(tick, 4500); };
+    const pause = () => { clearInterval(timer); timer = null; };
+    function stop() { stopped = true; pause(); }
+    const box = track.closest('.carousel');
+    box.addEventListener('mouseenter', pause); box.addEventListener('mouseleave', play);
+    box.addEventListener('focusin', pause); box.addEventListener('focusout', play);
+    track.addEventListener('touchstart', stop, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? play() : pause(); }, { threshold: 0.5 }).observe(box);
+    }
+    sync(); window.addEventListener('resize', sync);
   }
 
   /* ---------- Pricing: selectable plans + billing toggle ---------- */

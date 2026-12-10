@@ -41,8 +41,6 @@
   </svg>
 
   <div class="page">
-    <div class="glow glow--top" aria-hidden="true"></div>
-
     <header class="topbar" id="top">
     <div class="nav">
       <a class="brand" href="/" aria-label="Cueue home">
@@ -50,9 +48,9 @@
         <svg class="brand__word"><use href="#wordmark"/></svg>
       </a>
       <nav class="nav__links" aria-label="Main">
-        <a href="#how">How it works</a>
-        <a href="#pricing">Pricing</a>
         <a href="#why">Why Cueue</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <div class="nav__actions">
         <a class="btn btn--light" href="https://cueue-lemon.vercel.app">Sign in</a>
@@ -91,84 +89,56 @@
             <p class="body body--light">14 of 19 creatives we talked to have waited on a client’s approval. 10 of 19 have been paid late.</p>
           </div>
         </div>
-        <div class="benefits__side">
-          <ul class="benefits__list" data-reveal-group>
-            <li><span class="dot dot--lime"></span><div><h3>Their turn has a name and a date</h3><p>A named approver, a due date, and a reminder before it’s due. You stop chasing.</p></div></li>
-            <li><span class="dot dot--white"></span><div><h3>Everything is in one place</h3><p>Every comment pins to a version of the work, not to an email thread.</p></div></li>
-            <li><span class="dot dot--lime"></span><div><h3>Paid without chasing</h3><p>Approval drafts the invoice. It goes out with your OK, through Stripe.</p></div></li>
-            <li><span class="dot dot--white"></span><div><h3>Saying no without the argument</h3><p>Every request is flagged Included, Revision, or New paid work.</p></div></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="how wrap" id="how" aria-labelledby="how-title">
-        <h2 id="how-title" class="h2 h2--how" data-reveal>From kickoff to paid, in three moves.</h2>
-        <p class="sub" data-reveal>Each milestone holds the scope, the price, one named approver and a due date.</p>
-
-        <ol class="steps" data-reveal-group>
-          <li class="card step">
-            <span class="step__num">01</span>
-            <h3>Share the round</h3>
-            <p>Upload the work to its milestone. Your client gets one link, with no account and no training.</p>
-            <div class="demo">
-              <span class="demo__thumb"></span>
-              <span><strong>Fall drop · round 2</strong><small>Sent to Rosa · due Oct 24</small></span>
-            </div>
-          </li>
-          <li class="card step">
-            <span class="step__num">02</span>
-            <h3>Your client decides</h3>
-            <p>Comments pin to the work. They approve or request changes from their phone.</p>
-            <div class="demo demo--row">
-              <strong>Rosa approved round 2</strong>
-              <span class="chip chip--lime"><span class="chip__dot"></span>Approved</span>
-            </div>
-          </li>
-          <li class="card step">
-            <span class="step__num">03</span>
-            <h3>The invoice is ready</h3>
-            <p>Approval writes the decision record and drafts the invoice. You send it.</p>
-            <div class="demo demo--stack">
-              <div class="demo--row">
-                <strong>Fall drop invoice · $4,800</strong>
-                <span class="chip chip--blue"><span class="chip__dot"></span>Ready to send</span>
+        <div class="benefits__side" id="how">
+          <div class="carousel" aria-roledescription="carousel" aria-label="From kickoff to paid, in three moves">
+            <div class="carousel__head" data-reveal>
+              <p class="carousel__title">From kickoff to paid, in three moves.</p>
+              <div class="carousel__nav">
+                <button type="button" class="carousel__btn" data-carousel="prev" aria-label="Previous step"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" class="carousel__btn" data-carousel="next" aria-label="Next step"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               </div>
-              <span class="aura"></span>
             </div>
-          </li>
-        </ol>
-      </section>
-
-      <div class="blueband">
-      <section class="covered" aria-label="Your work, covered end to end" data-reveal-banner>
-        <div class="pixels" aria-hidden="true">
-          <i style="left:0.000cqw;top:0.000cqw;--c:#28282a;--d:0"></i>
-          <i style="left:6.653cqw;top:6.653cqw;--c:#e9e9e6;--d:1"></i>
-          <i style="left:0.000cqw;top:13.307cqw;--c:#97b400;--d:2"></i>
-          <i style="left:19.960cqw;top:6.653cqw;--c:#97b400;--d:3"></i>
-          <i style="left:13.307cqw;top:13.307cqw;--c:#e9f1c9;--d:4"></i>
-          <i style="left:6.653cqw;top:19.960cqw;--c:#d6e5fa;--d:5"></i>
-          <i style="left:0.000cqw;top:26.613cqw;--c:#e9f1c9;--d:6"></i>
-          <i style="left:19.960cqw;top:19.960cqw;--c:#28282a;--d:7"></i>
-          <i style="left:13.307cqw;top:26.613cqw;--c:#e9e9e6;--d:8"></i>
-          <i style="left:6.653cqw;top:33.267cqw;--c:#28282a;--d:9"></i>
-          <i style="left:33.267cqw;top:19.960cqw;--c:#e9e9e6;--d:10"></i>
-          <i style="left:26.613cqw;top:26.613cqw;--c:#e9e9e6;--d:11"></i>
-          <i style="left:19.960cqw;top:33.267cqw;--c:#97b400;--d:12"></i>
-          <i style="left:13.307cqw;top:39.920cqw;--c:#e9f1c9;--d:13"></i>
-          <i style="left:46.574cqw;top:19.960cqw;--c:#e9e9e6;--d:14"></i>
-          <i style="left:39.920cqw;top:26.613cqw;--c:#28282a;--d:15"></i>
-          <i style="left:33.267cqw;top:33.267cqw;--c:#e9f1c9;--d:16"></i>
-          <i style="left:53.227cqw;top:26.613cqw;--c:#e9f1c9;--d:17"></i>
-          <i style="left:46.574cqw;top:33.267cqw;--c:#d6e5fa;--d:18"></i>
-          <i style="left:39.920cqw;top:39.920cqw;--c:#97b400;--d:19"></i>
+            <ol class="carousel__track steps" tabindex="0" data-reveal-group>
+              <li class="card step" data-slide>
+                <span class="step__num">01</span>
+                <h3>Share the round</h3>
+                <p>Upload the work to its milestone. Your client gets one link, with no account and no training.</p>
+                <div class="demo">
+                  <span class="demo__thumb"></span>
+                  <span><strong>Fall drop · round 2</strong><small>Sent to Rosa · due Oct 24</small></span>
+                </div>
+              </li>
+              <li class="card step" data-slide>
+                <span class="step__num">02</span>
+                <h3>Your client decides</h3>
+                <p>Comments pin to the work. They approve or request changes from their phone.</p>
+                <div class="demo demo--row">
+                  <strong>Rosa approved round 2</strong>
+                  <span class="chip chip--lime"><span class="chip__dot"></span>Approved</span>
+                </div>
+              </li>
+              <li class="card step" data-slide>
+                <span class="step__num">03</span>
+                <h3>The invoice is ready</h3>
+                <p>Approval writes the decision record and drafts the invoice. You send it.</p>
+                <div class="demo demo--stack">
+                  <div class="demo--row">
+                    <strong>Fall drop invoice · $4,800</strong>
+                    <span class="chip chip--blue"><span class="chip__dot"></span>Ready to send</span>
+                  </div>
+                  <span class="aura"></span>
+                </div>
+              </li>
+            </ol>
+            <p class="carousel__sub">Each milestone holds the scope, the price, one named approver and a due date.</p>
+            <div class="carousel__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
         </div>
-        <p class="covered__line">Your work,<br />covered<br />end to end</p>
       </section>
 
       <section class="pricing wrap" id="pricing" aria-labelledby="pricing-title">
         <div class="pricing__head" data-reveal>
-          <h2 id="pricing-title" class="h2 h2--pricing">Creatives subscribe. Clients never pay.</h2>
+          <h2 id="pricing-title" class="h2 h2--section">Creatives subscribe. Clients never pay.</h2>
           <div class="billing" role="radiogroup" aria-label="Billing period">
             <button type="button" role="radio" aria-checked="false" data-billing="monthly">Monthly</button>
             <button type="button" role="radio" aria-checked="true" data-billing="yearly">Yearly <span class="billing__save">−17%</span></button>
@@ -230,10 +200,9 @@
         </div>
         <p class="fine fine--left" data-reveal>Studio bigger than five? Add seats at $10 a month each. Optional 0.8% on payments through Cueue.</p>
       </section>
-      </div>
 
       <section class="faq wrap" id="faq" aria-labelledby="faq-title">
-        <h2 id="faq-title" class="h2 h2--faq" data-reveal>Questions before you start.</h2>
+        <h2 id="faq-title" class="h2 h2--section" data-reveal>Questions before you start.</h2>
         <div class="faq__list" data-reveal-group>
           <details class="faq__item" open>
             <summary><span class="faq__num">01</span><span class="faq__q">Do my clients need an account?</span><span class="faq__icon" aria-hidden="true"></span></summary>
@@ -258,8 +227,6 @@
     </main>
 
     <footer class="footer">
-      <div class="glow glow--footer" aria-hidden="true"></div>
-      <svg class="footer__mark" viewBox="0 0 110 198" data-dots data-dots-on-view aria-hidden="true"></svg>
       <div class="wrap footer__inner">
         <h2 class="h2 h2--footer" data-reveal>Your cue to get paid.</h2>
         <a class="btn btn--dark" data-reveal href="https://cueue-lemon.vercel.app">Start a workspace</a>
@@ -269,6 +236,31 @@
           <p>© 2026 Cueue · Said “cue.”</p>
           <nav aria-label="Footer"><a href="#">About</a><a href="#">Privacy</a><a href="#">Terms</a></nav>
         </div>
+      </div>
+      <div class="finale" aria-hidden="true" data-reveal-banner>
+          <div class="pixels" aria-hidden="true">
+          <i style="left:0.000cqw;top:0.000cqw;--c:#28282a;--d:0"></i>
+          <i style="left:6.653cqw;top:6.653cqw;--c:#e9e9e6;--d:1"></i>
+          <i style="left:0.000cqw;top:13.307cqw;--c:#97b400;--d:2"></i>
+          <i style="left:19.960cqw;top:6.653cqw;--c:#97b400;--d:3"></i>
+          <i style="left:13.307cqw;top:13.307cqw;--c:#e9f1c9;--d:4"></i>
+          <i style="left:6.653cqw;top:19.960cqw;--c:#d6e5fa;--d:5"></i>
+          <i style="left:0.000cqw;top:26.613cqw;--c:#e9f1c9;--d:6"></i>
+          <i style="left:19.960cqw;top:19.960cqw;--c:#28282a;--d:7"></i>
+          <i style="left:13.307cqw;top:26.613cqw;--c:#e9e9e6;--d:8"></i>
+          <i style="left:6.653cqw;top:33.267cqw;--c:#28282a;--d:9"></i>
+          <i style="left:33.267cqw;top:19.960cqw;--c:#e9e9e6;--d:10"></i>
+          <i style="left:26.613cqw;top:26.613cqw;--c:#e9e9e6;--d:11"></i>
+          <i style="left:19.960cqw;top:33.267cqw;--c:#97b400;--d:12"></i>
+          <i style="left:13.307cqw;top:39.920cqw;--c:#e9f1c9;--d:13"></i>
+          <i style="left:46.574cqw;top:19.960cqw;--c:#e9e9e6;--d:14"></i>
+          <i style="left:39.920cqw;top:26.613cqw;--c:#28282a;--d:15"></i>
+          <i style="left:33.267cqw;top:33.267cqw;--c:#e9f1c9;--d:16"></i>
+          <i style="left:53.227cqw;top:26.613cqw;--c:#e9f1c9;--d:17"></i>
+          <i style="left:46.574cqw;top:33.267cqw;--c:#d6e5fa;--d:18"></i>
+          <i style="left:39.920cqw;top:39.920cqw;--c:#97b400;--d:19"></i>
+        </div>
+        <svg class="finale__mark" viewBox="0 0 110 198" data-dots data-dots-on-view></svg>
       </div>
     </footer>
   </div>
