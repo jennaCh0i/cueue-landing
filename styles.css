@@ -340,3 +340,36 @@ section[id] { scroll-margin-top: 88px; }
 /* Benefits photo settles in as the headline arrives */
 .benefits__photo:has(.benefits__head.is-in) img { scale: 1; }
 .no-js .benefits__photo img { scale: 1; }
+
+/* ---------- Covered banner (Figma "Banner · Your work, covered end to end") ---------- */
+@font-face {
+  font-family: "Zilla Slab";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/zilla-slab-400.woff2") format("woff2");
+}
+.covered {
+  position: relative; overflow: hidden; container-type: inline-size;
+  aspect-ratio: 1440 / 669;
+  background: #3A9DFF url("/assets/banner-halftone.webp") center / cover no-repeat;
+}
+.covered .pixels i { position: absolute; width: 6.66cqw; height: 6.66cqw; background: var(--c); }
+.covered__line {
+  position: absolute; left: 70.56cqw; top: 62.9%; margin: 0;
+  font: 400 5.35cqw/0.8 var(--slab); color: #fff;
+}
+.pricing { padding-top: 120px; }
+.js .covered .pixels i { scale: 0; }
+.js .covered.is-in .pixels i { scale: 1; transition: scale .45s var(--ease-pop) calc(var(--d) * 45ms + 150ms); }
+.js .covered__line { opacity: 0; translate: 0 28px; }
+.js .covered.is-in .covered__line { opacity: 1; translate: 0 0; transition: opacity .7s var(--ease-out) .5s, translate .8s var(--ease-out) .5s; }
+.covered:hover .pixels i { scale: .86; transition: scale .3s var(--ease-pop) calc(var(--d) * 12ms); }
+@media (max-width: 860px) {
+  .covered { aspect-ratio: auto; padding: 56cqw 6.65cqw 10cqw; }
+  .covered__line { position: static; font-size: 11.5cqw; }
+  .pricing { padding-top: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .covered .pixels i, .js .covered__line { opacity: 1; translate: none; scale: none; }
+}

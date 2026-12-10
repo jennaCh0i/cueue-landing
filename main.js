@@ -77,7 +77,7 @@
   };
 
   const items = [
-    ...document.querySelectorAll('[data-reveal], [data-reveal-group], [data-dots-on-view]')
+    ...document.querySelectorAll('[data-reveal], [data-reveal-group], [data-dots-on-view], [data-reveal-banner]')
   ];
   document.querySelectorAll('[data-reveal-group]').forEach(g =>
     [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
