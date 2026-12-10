@@ -280,7 +280,7 @@ section[id] { scroll-margin-top: 72px; }
    ====================================================================== */
 .footer { position: relative; }
 .footer__inner { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding: 40px 0 112px; }
-.footer__bar { border-top: 1px solid rgba(40, 40, 42, .1); }
+.footer__bar { background: var(--paper); }
 .footer__row { display: flex; justify-content: space-between; padding: 24px 0; font-size: 14px; color: var(--ink-3); }
 .footer__row nav { display: flex; gap: 24px; }
 .footer__row a:hover { color: var(--ink); }
