@@ -394,3 +394,49 @@ section[id] { scroll-margin-top: 72px; }
   -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.6) 100%);
           mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.6) 100%);
 }
+
+/* ======================================================================
+   Reference polish: staircase steps, pricing on blue, footer bar
+   ====================================================================== */
+
+/* How it works — cards rise left to right, bottom-aligned, big numbers */
+.how { padding-bottom: 140px; }
+.steps { align-items: end; margin-top: 96px; }
+.step__num { font: 300 52px/1 var(--slab); color: var(--blue); margin-bottom: 20px; }
+.steps > .step { min-height: 340px; }
+.steps > .step:nth-child(2) { min-height: 400px; }
+.steps > .step:nth-child(3) { min-height: 460px; }
+.steps > .step h3 { margin-top: auto; }
+
+/* Pricing joins the "covered" banner as one blue band */
+.pricing {
+  position: relative; isolation: isolate;
+  padding-top: 56px; padding-bottom: 140px; color: #fff;
+}
+.blueband { background: #3A9DFF url("/assets/banner-halftone.webp") left top / cover no-repeat; }
+.blueband .covered { background: none; }
+.pricing .h2--pricing { color: #fff; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.1; max-width: 640px; }
+.pricing .plans { margin-top: 56px; }
+.pricing .plan { background: var(--surface); color: var(--ink); box-shadow: 0 18px 44px rgba(16, 44, 110, .18); }
+.pricing .plan--pro { background: var(--ink); color: #fff; box-shadow: 0 18px 44px rgba(16, 24, 48, .32); }
+.pricing .plan--pro .plan__tier, .pricing .plan--pro .plan__meta { color: rgba(255, 255, 255, .78); }
+.pricing .card:hover { box-shadow: 0 26px 56px rgba(16, 44, 110, .26); }
+.pricing .fine--left { color: rgba(255, 255, 255, .82); margin-top: 28px; }
+
+/* Footer — bigger closing line, hairline bottom bar */
+.footer { height: auto; }
+.footer__inner { height: auto; padding: 120px 0 112px; }
+.h2--footer { font-size: clamp(44px, 5.6vw, 80px); line-height: 1.05; }
+.footer__mark { height: 100%; width: auto; aspect-ratio: 110 / 198; top: 0; bottom: auto; }
+.footer__bar { position: relative; border-top: 1px solid rgba(40, 40, 42, .1); background: var(--paper); }
+.footer__row { position: static; width: min(1200px, calc(100% - 48px)); max-width: none; padding: 24px 0; }
+
+@media (max-width: 860px) {
+  .steps > .step:nth-child(n) { min-height: 0; }
+  .steps > .step h3 { margin-top: 12px; }
+  .step__num { font-size: 40px; }
+  .pricing { padding-bottom: 80px; }
+  .footer__inner { padding: 200px 0 64px; }
+  .footer__mark { height: 173px; }
+  .footer__row { flex-direction: column; gap: 12px; margin-top: 0; }
+}
