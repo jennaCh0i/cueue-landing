@@ -113,7 +113,7 @@ section[id] { scroll-margin-top: 72px; }
 .is-scrolled .nav { height: 56px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
 .brand__mark { width: 17px; height: 30px; }
-.brand__word { width: 116px; height: 22px; }
+.brand__word { width: 93px; height: 17.6px; }
 .nav__links { display: flex; gap: 32px; font-size: 15px; color: var(--ink-2); }
 .nav__links a { position: relative; padding: 6px 0; transition: color .2s ease; }
 .nav__links a::after {
