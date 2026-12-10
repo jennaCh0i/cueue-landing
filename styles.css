@@ -279,19 +279,22 @@ section[id] { scroll-margin-top: 72px; }
    05 · Footer + closing animation
    ====================================================================== */
 .footer { position: relative; }
-.footer__inner { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding: 40px 0 112px; }
 .footer__bar { background: var(--paper); }
 .footer__row { display: flex; justify-content: space-between; padding: 24px 0; font-size: 14px; color: var(--ink-3); }
 .footer__row nav { display: flex; gap: 24px; }
 .footer__row a:hover { color: var(--ink); }
 
 .finale {
-  position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 1440 / 335;
+  position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 1440 / 600;
   background: #3A9DFF url("/assets/banner-halftone.webp") center / cover no-repeat;
 }
 .finale .pixels { position: absolute; left: 0; top: 0; width: 100cqw; height: 100%; transform: scale(.5); transform-origin: 0 0; }
 .finale .pixels i { position: absolute; width: 6.66cqw; height: 6.66cqw; background: var(--c); }
 .finale__mark { position: absolute; right: 6.65cqw; bottom: 0; height: 80%; width: auto; aspect-ratio: 110 / 198; color: #fff; }
+.finale__copy { position: absolute; left: 8.33cqw; bottom: 6.67cqw; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.finale__title { color: #fff; font-size: clamp(40px, 5.56cqw, 80px); }
+.btn--white { background: var(--surface); color: var(--ink); }
+.btn--white:hover { background: #fff; }
 .js .finale .pixels i { scale: 0; }
 .js .finale.is-in .pixels i {
   scale: 1;
@@ -391,9 +394,11 @@ section[id] { scroll-margin-top: 72px; }
   .faq__item summary { grid-template-columns: 32px 1fr 20px; padding: 22px 0; }
   .faq__q { font-size: 18px; }
   .faq__item p { margin-left: 32px; font-size: 16px; }
-  .footer__inner { padding: 80px 0 64px; }
   .footer__row { flex-direction: column; gap: 12px; }
-  .finale { aspect-ratio: 1440 / 380; }
+  .finale { aspect-ratio: auto; padding: 34cqw 24px 48px; }
+  .finale__copy { position: static; gap: 20px; }
+  .finale__title { font-size: 44px; }
+  .finale__mark { top: 6.65cqw; bottom: auto; height: 26cqw; right: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
