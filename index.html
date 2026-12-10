@@ -140,65 +140,62 @@
         <div class="pricing__head" data-reveal>
           <h2 id="pricing-title" class="h2 h2--section">Creatives subscribe. Clients never pay.</h2>
           <div class="billing" role="radiogroup" aria-label="Billing period">
-            <button type="button" role="radio" aria-checked="false" data-billing="monthly">Monthly</button>
-            <button type="button" role="radio" aria-checked="true" data-billing="yearly">Yearly <span class="billing__save">−17%</span></button>
+            <button type="button" role="radio" aria-checked="false" data-billing="monthly">Pay monthly</button>
+            <button type="button" role="radio" aria-checked="true" data-billing="yearly">Pay yearly <span class="billing__save">−17%</span></button>
           </div>
         </div>
         <div class="plans" role="radiogroup" aria-label="Choose a plan" data-reveal-group>
-            <article class="plan" data-plan="basic" role="radio" aria-checked="false" tabindex="-1">
-              <div class="plan__glow" aria-hidden="true"></div>
-              <div class="plan__top">
-                <p class="plan__tier">Basic</p>
-                <span class="plan__badge">Selected</span>
-              </div>
-              <h3>Independent creative</h3>
-              <p class="plan__price">$<span data-count="24" data-yearly="24" data-monthly="29">24</span></p>
-              <p class="plan__per" data-yearly-text="a month, billed yearly" data-monthly-text="a month, billed monthly">a month, billed yearly</p>
+          <article class="plan" data-plan="basic" role="radio" aria-checked="false" tabindex="-1">
+            <div class="plan__tab"><span class="plan__tier">Basic</span><span class="plan__badge">Selected</span></div>
+            <div class="plan__body">
+              <p class="plan__who">Independent creative</p>
               <p class="plan__desc">Owns the client and does the work. Sign up alone and try it with one client.</p>
-              <ul class="plan__features">
-                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>1 seat</li>
-                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 5 active projects</li>
-                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Extra project $2 a month while it runs</li>
-              </ul>
-              <a class="plan__cta" href="https://cueue-lemon.vercel.app">Start a workspace</a>
-            </article>
-            <article class="plan" data-plan="pro" role="radio" aria-checked="true" tabindex="0" data-selected>
-              <div class="plan__glow" aria-hidden="true"></div>
-              <div class="plan__top">
-                <p class="plan__tier">Pro</p>
-                <span class="plan__badge">Selected</span>
+              <div class="plan__box">
+                <p class="plan__price"><span class="plan__cur">$</span><span class="plan__num" data-count="24" data-yearly="24" data-monthly="29">24</span><span class="plan__per">USD / month<br /><span data-yearly-text="billed yearly" data-monthly-text="billed monthly">billed yearly</span></span></p>
+                <a class="plan__cta" href="https://cueue-lemon.vercel.app">Start a workspace</a>
               </div>
-              <h3>Compact-studio owner</h3>
-              <p class="plan__price">$<span data-count="59" data-yearly="59" data-monthly="69">59</span></p>
-              <p class="plan__per" data-yearly-text="a month, billed yearly" data-monthly-text="a month, billed monthly">a month, billed yearly</p>
+              <ul class="plan__features">
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>1 seat</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 5 active projects</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Extra project $2 a month while it runs</li>
+              </ul>
+            </div>
+          </article>
+          <article class="plan" data-plan="pro" role="radio" aria-checked="true" tabindex="0" data-selected>
+            <div class="plan__tab"><span class="plan__tier">Pro</span><span class="plan__badge">Selected</span></div>
+            <div class="plan__body">
+              <p class="plan__who">Compact-studio owner</p>
               <p class="plan__desc">For the founder of a 2 – 5 person studio: roles, approvals and every client in view.</p>
-              <ul class="plan__features">
-                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 5 seats</li>
-                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>15 active projects</li>
-                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Guest contractors free</li>
-                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Extra project $2 a month · extra seat $10</li>
-              </ul>
-              <a class="plan__cta" href="https://cueue-lemon.vercel.app">Start a studio workspace</a>
-            </article>
-            <article class="plan" data-plan="client" role="radio" aria-checked="false" tabindex="-1">
-              <div class="plan__glow" aria-hidden="true"></div>
-              <div class="plan__top">
-                <p class="plan__tier">Client</p>
-                <span class="plan__badge">Selected</span>
+              <div class="plan__box">
+                <p class="plan__price"><span class="plan__cur">$</span><span class="plan__num" data-count="59" data-yearly="59" data-monthly="69">59</span><span class="plan__per">USD / month<br /><span data-yearly-text="billed yearly" data-monthly-text="billed monthly">billed yearly</span></span></p>
+                <a class="plan__cta" href="https://cueue-lemon.vercel.app">Start a studio workspace</a>
               </div>
-              <h3>Client project lead</h3>
-              <p class="plan__price">$<span data-count="0">0</span></p>
-              <p class="plan__per">always, by invite</p>
-              <p class="plan__desc">Reviews, approves and pays from one link, by invite.</p>
               <ul class="plan__features">
-                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No seat, no account</li>
-                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Never counted against a plan</li>
-                <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No project limit</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 5 seats</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>15 active projects</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Guest contractors free</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Extra project $2 a month · extra seat $10</li>
               </ul>
-              <a class="plan__cta" href="#faq">How clients join</a>
-            </article>
+            </div>
+          </article>
+          <article class="plan" data-plan="client" role="radio" aria-checked="false" tabindex="-1">
+            <div class="plan__tab"><span class="plan__tier">Client</span><span class="plan__badge">Selected</span></div>
+            <div class="plan__body">
+              <p class="plan__who">Client project lead</p>
+              <p class="plan__desc">Reviews, approves and pays from one link, by invite.</p>
+              <div class="plan__box">
+                <p class="plan__price"><span class="plan__cur">$</span><span class="plan__num" data-count="0">0</span><span class="plan__per">USD<br />always, by invite</span></p>
+                <a class="plan__cta" href="#faq">How clients join</a>
+              </div>
+              <ul class="plan__features">
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No seat, no account</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Never counted against a plan</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No project limit</li>
+              </ul>
+            </div>
+          </article>
         </div>
-        <p class="fine fine--left" data-reveal>Studio bigger than five? Add seats at $10 a month each. Optional 0.8% on payments through Cueue.</p>
+        <p class="fine pricing__note" data-reveal>Studio bigger than five? Add seats at $10 a month each. Optional 0.8% on payments through Cueue.</p>
       </section>
 
       <section class="faq wrap" id="faq" aria-labelledby="faq-title">
