@@ -286,9 +286,10 @@ section[id] { scroll-margin-top: 72px; }
 .footer__row a:hover { color: var(--ink); }
 
 .finale {
-  position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 1440 / 669;
+  position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 1440 / 335;
   background: #3A9DFF url("/assets/banner-halftone.webp") center / cover no-repeat;
 }
+.finale .pixels { position: absolute; left: 0; top: 0; width: 100cqw; height: 100%; transform: scale(.5); transform-origin: 0 0; }
 .finale .pixels i { position: absolute; width: 6.66cqw; height: 6.66cqw; background: var(--c); }
 .finale__mark { position: absolute; right: 6.65cqw; bottom: 0; height: 80%; width: auto; aspect-ratio: 110 / 198; color: #fff; }
 .js .finale .pixels i { scale: 0; }
@@ -392,7 +393,7 @@ section[id] { scroll-margin-top: 72px; }
   .faq__item p { margin-left: 32px; font-size: 16px; }
   .footer__inner { padding: 80px 0 64px; }
   .footer__row { flex-direction: column; gap: 12px; }
-  .finale { aspect-ratio: 1440 / 760; }
+  .finale { aspect-ratio: 1440 / 380; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
