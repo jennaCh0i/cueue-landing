@@ -7,11 +7,6 @@
   src: url("/assets/zilla-slab-300.woff2") format("woff2");
 }
 :root {
-  /* crisp blue halftone: two offset dot grids, like the app's checker strip */
-  --blue-dots: radial-gradient(circle at 2px 2px, #3B78EA 1.9px, transparent 2.2px) 0 0 / 8px 8px,
-               radial-gradient(circle at 2px 2px, #3B78EA 1.9px, transparent 2.2px) 4px 4px / 8px 8px;
-  --blue-dots-lg: radial-gradient(circle at 3px 3px, #3B78EA 2.8px, transparent 3.2px) 0 0 / 12px 12px,
-                  radial-gradient(circle at 3px 3px, #3B78EA 2.8px, transparent 3.2px) 6px 6px / 12px 12px;
   --paper: #EEEEEC;
   --surface: #F8F8F6;
   --well: #E6E6E3;
@@ -219,7 +214,7 @@ section[id] { scroll-margin-top: 72px; }
 }
 .plan__tab::before {
   content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .4s ease;
-  background: var(--blue-dots), #5E95F4;
+  background: #3A9DFF url("/assets/banner-halftone.webp") center / cover no-repeat;
 }
 .plan__tier { position: relative; font: 400 19px/1 var(--sans); }
 .plan__badge {
@@ -291,7 +286,7 @@ section[id] { scroll-margin-top: 72px; }
 
 .finale {
   position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 1440 / 300;
-  background: var(--blue-dots-lg), #5E95F4;
+  background: #3A9DFF url("/assets/banner-halftone.webp") center / cover no-repeat;
 }
 .finale .pixels { position: absolute; left: 0; top: 0; width: 100cqw; height: 100%; transform: scale(calc(20.8333 / 46.571)); transform-origin: 0 0; }
 .finale .pixels i { position: absolute; width: 6.653cqw; height: 6.653cqw; background: var(--c); }
@@ -316,13 +311,14 @@ section[id] { scroll-margin-top: 72px; }
 .film__close { position: absolute; top: -48px; right: 0; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--surface); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
 
 /* ======================================================================
-   Hero texture tiles — crisp patterns from the app's Today screen
-   (green dot grid, blue halftone checker, blue chart with a green wave,
-   bar chart over a grey checker, green line field)
+   Progressive blur on the hero halftone tiles
    ====================================================================== */
-.hero__tone { background-size: 100% 100%; background-repeat: no-repeat; image-rendering: auto; }
-.hero__tone--right { background-image: url("/assets/tile-right.svg"); }
-.hero__tone--left { background-image: url("/assets/tile-left.svg"); }
+.hero__tone { background: none; }
+.hero__tone::before, .hero__tone::after { content: ""; position: absolute; inset: 0; background: var(--halftone) center / cover no-repeat; }
+.hero__tone--right::before { -webkit-mask-image: linear-gradient(to bottom left, #000, rgba(0,0,0,.4)); mask-image: linear-gradient(to bottom left, #000, rgba(0,0,0,.4)); }
+.hero__tone--right::after { filter: blur(5px); -webkit-mask-image: linear-gradient(to bottom left, transparent, rgba(0,0,0,.6)); mask-image: linear-gradient(to bottom left, transparent, rgba(0,0,0,.6)); }
+.hero__tone--left::before { -webkit-mask-image: linear-gradient(to right, #000, rgba(0,0,0,.4)); mask-image: linear-gradient(to right, #000, rgba(0,0,0,.4)); }
+.hero__tone--left::after { filter: blur(5px); -webkit-mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.6)); mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.6)); }
 
 /* ======================================================================
    Motion
