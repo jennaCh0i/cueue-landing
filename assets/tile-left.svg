@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="200" viewBox="0 0 170 200">
+  <defs>
+    <pattern id="grey" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#E3E3E1"/>
+      <rect width="3" height="3" fill="#CDCDCA"/>
+      <rect x="3" y="3" width="3" height="3" fill="#CDCDCA"/>
+    </pattern>
+    <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect width="5" height="5" fill="#EEF2E8"/>
+      <rect width="2" height="5" fill="#9CC46F"/>
+    </pattern>
+  </defs>
+  <!-- blue bar chart with one green bar -->
+  <rect width="110" height="132" fill="#6E9CF5"/>
+  <rect x="6" y="64" width="20" height="68" fill="#B5CDFA"/>
+  <rect x="32" y="26" width="20" height="106" fill="#A8CB7E"/>
+  <rect x="58" y="80" width="20" height="52" fill="#B5CDFA"/>
+  <rect x="84" y="46" width="20" height="86" fill="#B5CDFA"/>
+  <!-- grey checker under the chart -->
+  <rect y="132" width="110" height="68" fill="url(#grey)"/>
+  <!-- green line field rising like the app's area chart -->
+  <path d="M110 20 L170 6 V200 H110Z" fill="url(#lines)"/>
+  <path d="M110 132 C126 120 140 124 152 110 C160 100 166 96 170 92 V200 H110Z" fill="#A8CB7E" fill-opacity=".55"/>
+</svg>
